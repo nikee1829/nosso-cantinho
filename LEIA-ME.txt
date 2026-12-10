@@ -1,0 +1,22 @@
+NOSSO CANTINHO — COMO ABRIR E PERSONALIZAR
+
+1. Extraia o ZIP para uma pasta no computador.
+2. Abra a pasta no VS Code.
+3. Abra o arquivo index.html no navegador (ou use a extensão Live Server no VS Code).
+4. Clique em "Entre no nosso mundo".
+5. Para escolher uma música, clique em "Adicionar música" e selecione um arquivo de áudio do seu computador/celular.
+6. Para colocar fotos na galeria, clique em "Adicionar nossas fotos".
+
+PERSONALIZAÇÃO
+- A carta está no arquivo index.html. Procure por <article class="letter-card"> e troque os parágrafos pelo seu texto.
+- Os textos das outras seções também ficam no index.html.
+- As cores, fontes, espaçamentos e animações ficam no style.css.
+- Os botões e funcionalidades ficam no script.js.
+
+IMPORTANTE SOBRE MÚSICA E FOTOS
+- Música e fotos escolhidas pelo botão são carregadas localmente no navegador. Elas não são enviadas para o site e podem precisar ser selecionadas novamente quando abrir a página.
+- Para publicar com fotos e música permanentes, adicione os arquivos à pasta do projeto e depois podemos ajustar o HTML para usá-los.
+- Se publicar o site na internet, qualquer pessoa com o endereço poderá ver a carta e as fotos. Não coloque informações privadas ou fotos que a outra pessoa não queira compartilhar.
+- A reprodução de música começa após uma ação do visitante, pois navegadores normalmente bloqueiam áudio automático.
+
+Este é um primeiro modelo pronto para personalizar. Você pode estudar o código com calma depois.
