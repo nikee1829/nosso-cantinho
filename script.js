@@ -4,9 +4,14 @@ const enterButton = document.getElementById('enterButton');
 const musicButton = document.getElementById('musicButton');
 const musicInput = document.getElementById('musicInput');
 const backgroundMusic = document.getElementById('backgroundMusic');
-const photoInput = document.getElementById('photoInput');
 const photoGrid = document.getElementById('photoGrid');
 const toast = document.getElementById('toast');
+
+// Fotos: foto1, foto2, foto3... (em sequência, sem pular número)
+const MAX_FOTOS = 50;
+const EXTENSOES = ['jpg', 'jpeg', 'png', 'webp', 'JPG', 'JPEG', 'PNG', 'WEBP'];
+
+let musicaIndisponivel = false;
 
 function showToast(message) {
   toast.textContent = message;
@@ -14,27 +19,50 @@ function showToast(message) {
   window.setTimeout(() => toast.classList.remove('show'), 2800);
 }
 
+function atualizarBotaoMusica() {
+  if (musicaIndisponivel) {
+    musicButton.innerHTML = '♫ <span>Adicionar música</span>';
+  } else if (backgroundMusic.paused) {
+    musicButton.innerHTML = '♫ <span>Tocar música</span>';
+  } else {
+    musicButton.innerHTML = '♫ <span>Pausar música</span>';
+  }
+}
+
+async function tocarMusica() {
+  if (musicaIndisponivel) return;
+  try {
+    await backgroundMusic.play();
+  } catch {
+    // O celular pode bloquear; o botão de música continua disponível.
+  }
+  atualizarBotaoMusica();
+}
+
+backgroundMusic.addEventListener('error', () => {
+  musicaIndisponivel = true;
+  atualizarBotaoMusica();
+});
+backgroundMusic.addEventListener('play', atualizarBotaoMusica);
+backgroundMusic.addEventListener('pause', atualizarBotaoMusica);
+
 enterButton.addEventListener('click', () => {
   welcome.classList.add('hidden');
   siteContent.classList.remove('hidden');
   window.scrollTo({ top: 0, behavior: 'smooth' });
+  tocarMusica();
 });
 
 musicButton.addEventListener('click', async () => {
-  if (!backgroundMusic.src) {
+  if (musicaIndisponivel) {
     musicInput.click();
     return;
   }
   if (backgroundMusic.paused) {
-    try {
-      await backgroundMusic.play();
-      musicButton.innerHTML = '♫ <span>Pausar música</span>';
-    } catch {
-      showToast('Não foi possível tocar esse arquivo. Tente escolher outra música.');
-    }
+    await tocarMusica();
+    if (backgroundMusic.paused) showToast('Toque de novo para tocar a música ♡');
   } else {
     backgroundMusic.pause();
-    musicButton.innerHTML = '♫ <span>Tocar música</span>';
   }
 });
 
@@ -44,35 +72,44 @@ musicInput.addEventListener('change', () => {
   const oldUrl = backgroundMusic.dataset.objectUrl;
   if (oldUrl) URL.revokeObjectURL(oldUrl);
   const url = URL.createObjectURL(file);
+  musicaIndisponivel = false;
   backgroundMusic.src = url;
   backgroundMusic.dataset.objectUrl = url;
-  backgroundMusic.play().then(() => {
-    musicButton.innerHTML = '♫ <span>Pausar música</span>';
-    showToast('Sua música começou a tocar ♡');
-  }).catch(() => {
-    musicButton.innerHTML = '♫ <span>Tocar música</span>';
-    showToast('Toque novamente em Música para começar.');
+  tocarMusica().then(() => {
+    if (!backgroundMusic.paused) showToast('Sua música começou a tocar ♡');
   });
 });
 
-photoInput.addEventListener('change', () => {
-  const files = Array.from(photoInput.files || []);
-  files.forEach(file => {
-    if (!file.type.startsWith('image/')) return;
-    const imageUrl = URL.createObjectURL(file);
+// Carrega foto1, foto2, foto3... até não encontrar a próxima.
+function carregarFoto(numero) {
+  if (numero > MAX_FOTOS) return;
+  const image = new Image();
+  let tentativa = 0;
+
+  image.onload = () => {
+    if (numero === 1) {
+      photoGrid.querySelectorAll('.photo-placeholder').forEach(el => el.remove());
+    }
     const card = document.createElement('div');
     card.className = 'photo-item';
-    const image = document.createElement('img');
-    image.src = imageUrl;
-    image.alt = 'Lembrança escolhida';
+    image.alt = 'Nossa lembrança ' + numero;
     card.appendChild(image);
     photoGrid.appendChild(card);
-  });
-  if (files.length) showToast('Lembranças adicionadas à galeria ♡');
-  photoInput.value = '';
-});
+    carregarFoto(numero + 1);
+  };
 
-// Libera os arquivos locais de áudio quando a página for fechada.
+  image.onerror = () => {
+    tentativa += 1;
+    if (tentativa < EXTENSOES.length) {
+      image.src = 'foto' + numero + '.' + EXTENSOES[tentativa];
+    }
+  };
+
+  image.src = 'foto' + numero + '.' + EXTENSOES[0];
+}
+
+carregarFoto(1);
+
 window.addEventListener('beforeunload', () => {
   const url = backgroundMusic.dataset.objectUrl;
   if (url) URL.revokeObjectURL(url);

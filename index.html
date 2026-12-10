@@ -30,7 +30,7 @@
     <div class="site-content hidden" id="siteContent">
       <header class="topbar">
         <a class="brand" href="#inicio">Nosso Cantinho <span>♡</span></a>
-        <button class="music-button" id="musicButton" aria-label="Selecionar música">♫ <span>Adicionar música</span></button>
+        <button class="music-button" id="musicButton" aria-label="Tocar ou pausar música">♫ <span>Música</span></button>
         <input type="file" id="musicInput" accept="audio/*" hidden>
       </header>
 
@@ -55,7 +55,6 @@
           <p>Quando penso no futuro, imagino compartilhar as pequenas coisas: as risadas sem motivo, as conquistas, os dias difíceis e a paz de ter alguém com quem contar.</p>
           <p>Este site é só um pedacinho do que eu gostaria de dizer pessoalmente. O restante, quero que você descubra nas minhas atitudes.</p>
           <p class="letter-signoff">Com carinho, de alguém que ainda acredita em nós. <span>♡</span></p>
-          <p class="edit-hint">Você pode trocar este texto pelo seu na edição do arquivo index.html.</p>
         </article>
       </section>
 
@@ -64,16 +63,13 @@
           <span class="section-icon">🌷</span>
           <p class="eyebrow">PEQUENOS GRANDES MOMENTOS</p>
           <h2>Nossas lembranças</h2>
-          <p class="section-copy">Adicione fotos que tenham significado para vocês.</p>
+          <p class="section-copy">Cada foto guarda um pedacinho da nossa história.</p>
         </div>
-        <label class="upload-button" for="photoInput">＋ Adicionar nossas fotos</label>
-        <input type="file" id="photoInput" accept="image/*" multiple hidden>
         <div class="photo-grid" id="photoGrid">
           <div class="photo-placeholder"><span>♡</span><p>Nossa primeira lembrança</p></div>
           <div class="photo-placeholder"><span>✿</span><p>Um momento especial</p></div>
           <div class="photo-placeholder"><span>☁</span><p>Mais um capítulo</p></div>
         </div>
-        <p class="edit-hint">As fotos escolhidas aparecem nesta página enquanto ela estiver aberta. Para deixá-las no site publicado, será preciso adicioná-las à pasta do projeto.</p>
       </section>
 
       <section class="section dreams-section" id="futuro">
@@ -99,7 +95,7 @@
     </div>
   </main>
 
-  <audio id="backgroundMusic" loop></audio>
+  <audio id="backgroundMusic" src="musica.mp3" loop preload="auto"></audio>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="script.js"></script>
 </body>
